@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f4c5c" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1720" media="(prefers-color-scheme: dark)" />
+<title>Painel de Merenda · Jeremoabo/BA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.0/dist/apexcharts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+:root{--color-bg:#f6f7f9;--color-surface:#ffffff;--color-surface-2:#f0f2f5;--color-border:#e4e7ec;--color-text:#1a1d23;--color-text-secondary:#5f6b7a;--color-text-tertiary:#8b95a5;--color-primary:#0f4c5c;--color-primary-hover:#0b3a47;--color-primary-soft:#e6f0f3;--color-success:#166534;--color-success-soft:#e8f5ec;--color-warning:#b45309;--color-warning-soft:#fef3c7;--color-danger:#b91c1c;--color-danger-soft:#fee2e2;--font-sans:'Inter',system-ui,-apple-system,sans-serif;--text-xs:clamp(.7rem,.66rem + .2vw,.75rem);--text-sm:clamp(.8rem,.75rem + .25vw,.875rem);--text-base:clamp(.95rem,.9rem + .25vw,1rem);--text-lg:clamp(1rem,.9rem + .5vw,1.125rem);--text-xl:clamp(1.1rem,1rem + .5vw,1.25rem);--text-2xl:clamp(1.25rem,1.05rem + 1vw,1.5rem);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:clamp(12px,2vw,16px);--space-5:clamp(16px,2.5vw,20px);--space-6:clamp(20px,3vw,24px);--space-8:clamp(24px,4vw,32px);--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--shadow-sm:0 1px 2px rgba(0,0,0,.04);--shadow-md:0 4px 12px rgba(0,0,0,.06);--shadow-lg:0 8px 24px rgba(0,0,0,.1);--transition:180ms ease;--header-h:64px;--actions-h:76px;--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px);}
+[data-theme="dark"]{--color-bg:#0a1720;--color-surface:#0f2330;--color-surface-2:#173040;--color-border:#234254;--color-text:#ffffff;--color-text-secondary:#d4e0e8;--color-text-tertiary:#9fb5c2;--color-primary:#5cc7dc;--color-primary-hover:#7ad5e7;--color-primary-soft:#163a44;--color-success:#4ade80;--color-success-soft:#14321f;--color-warning:#fbbf24;--color-warning-soft:#3a2e10;--color-danger:#f87171;--color-danger-soft:#3a1616;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--color-bg);color:var(--color-text);line-height:1.5;min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--safe-bottom) + 24px);transition:background var(--transition),color var(--transition);overflow-x:clip;}
+@supports not (overflow-x:clip){body{overflow-x:hidden;}}
+@media(max-width:639px){body{padding-bottom:calc(var(--actions-h) + var(--safe-bottom) + 24px);}}
+button,input,select{font:inherit;}
+button{touch-action:manipulation;cursor:pointer;}
+input,select{min-width:0;}
+img{max-width:100%;height:auto;display:block;}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 var(--space-4);}
+@media(min-width:640px){.container{padding:0 var(--space-6);}}
+@media(min-width:1024px){.container{padding:0 var(--space-8);}}
+.topbar{position:sticky;top:0;z-index:40;background:var(--color-surface);border-bottom:1px solid var(--color-border);padding-top:var(--safe-top);backdrop-filter:blur(8px);}
+.topbar-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);}
+.brand{display:flex;align-items:center;gap:var(--space-3);min-width:0;flex:1;}
+.brand-icon{flex-shrink:0;width:40px;height:40px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--color-primary),var(--color-primary-hover));color:#fff;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 4px 12px rgba(15,76,92,.3);}
+.brand-text{min-width:0;overflow:hidden;}
+.brand-text h1{font-size:var(--text-lg);font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand-text small{display:block;font-size:var(--text-xs);color:var(--color-text-secondary);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.btn-icon{flex-shrink:0;width:44px;height:44px;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-secondary);display:grid;place-items:center;transition:var(--transition);font-size:1.05rem;}
+.btn-icon:hover{background:var(--color-surface-2);color:var(--color-text);}
+.btn-icon:active{transform:scale(.95);}
+.alerts{display:grid;gap:var(--space-3);margin:var(--space-4) 0 var(--space-5);}
+.alert{display:flex;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:500;align-items:flex-start;}
+.alert i{font-size:var(--text-lg);flex-shrink:0;margin-top:2px;}
+.alert strong{display:block;margin-bottom:2px;font-weight:700;}
+.alert-warning{background:var(--color-warning-soft);border-left:4px solid var(--color-warning);color:var(--color-warning);}
+.alert-danger{background:var(--color-danger-soft);border-left:4px solid var(--color-danger);color:var(--color-danger);}
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-sm);margin-bottom:var(--space-4);}
+.card-header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap;}
+.card-title{font-size:var(--text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-secondary);display:flex;align-items:center;gap:8px;}
+.card-title i{color:var(--color-primary);}
+.badge{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-hover));color:#fff;font-size:var(--text-xs);font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+.form-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4);}
+@media(min-width:600px){.form-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:900px){.form-grid{grid-template-columns:2fr 2fr 1fr 1fr 1fr;}}
+.field label{display:block;font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary);margin-bottom:var(--space-1);}
+.field label .req{color:var(--color-danger);margin-left:2px;}
+.field input,.field select{width:100%;height:44px;padding:0 var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);font-size:16px;font-weight:500;transition:border-color var(--transition),box-shadow var(--transition);}
+@media(min-width:640px){.field input,.field select{font-size:var(--text-sm);}}
+.field input:focus,.field select:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-soft);}
+.field input.error{border-color:var(--color-danger);box-shadow:0 0 0 3px var(--color-danger-soft);animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+/* Autocomplete */
+.suggest-wrap{position:relative;width:100%;}
+.suggestions-list{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);max-height:280px;overflow-y:auto;z-index:200;display:none;box-shadow:0 8px 24px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);}
+.suggestions-list.show{display:block;animation:dropIn .16s ease;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.suggestions-list div{padding:10px 14px;font-size:var(--text-sm);font-weight:600;cursor:pointer;border-bottom:1px solid var(--color-border);color:var(--color-text);display:flex;align-items:center;gap:10px;transition:background .1s;}
+.suggestions-list div:last-child{border-bottom:none;}
+.suggestions-list div:hover,.suggestions-list div:active,.suggestions-list div.selected{background:var(--color-primary-soft);color:var(--color-primary);}
+.suggestions-list div i{font-size:.85rem;color:var(--color-text-tertiary);width:16px;text-align:center;flex-shrink:0;transition:color .1s;}
+.suggestions-list div:hover i,.suggestions-list div.selected i{color:var(--color-primary);}
+.suggestions-list div strong{color:var(--color-primary);font-weight:800;background:rgba(15,76,92,.08);padding:0 2px;border-radius:3px;}
+[data-theme="dark"] .suggestions-list div strong{background:rgba(92,199,220,.15);}
+.suggestions-list .un-tag{margin-left:auto;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--color-text-tertiary);padding:2px 6px;border-radius:4px;background:var(--color-surface-2);}
+/* Tabela */
+.product-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:var(--text-sm);overflow:visible;}
+.product-table th{text-align:left;padding:6px var(--space-3);font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-tertiary);}
+.product-table tbody tr{background:var(--color-surface-2);transition:background var(--transition);}
+.product-table tbody tr:hover{background:var(--color-primary-soft);}
+.product-table td{padding:6px var(--space-3);vertical-align:middle;position:relative;overflow:visible;}
+.product-table tbody tr td:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md);}
+.product-table tbody tr td:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0;}
+.product-table input[type="text"],.product-table input[type="number"],.product-table select{width:100%;height:42px;padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;font-size:16px;font-weight:600;color:var(--color-text);transition:var(--transition);}
+@media(min-width:640px){.product-table input[type="text"],.product-table input[type="number"],.product-table select{font-size:var(--text-sm);}}
+.product-table input[type="text"]:hover,.product-table input[type="number"]:hover,.product-table select:hover{background:var(--color-surface);border-color:var(--color-border);}
+.product-table input[type="text"]:focus,.product-table input[type="number"]:focus,.product-table select:focus{background:var(--color-surface);border-color:var(--color-primary);outline:none;box-shadow:0 0 0 3px var(--color-primary-soft);}
+.btn-remove{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid var(--color-danger-soft);background:var(--color-danger-soft);color:var(--color-danger);display:grid;place-items:center;transition:var(--transition);font-size:.9rem;}
+.btn-remove:hover{background:var(--color-danger);color:#fff;}
+.btn-remove:active{transform:scale(.9);}
+@media(max-width:639px){
+.product-table thead{display:none;}
+.product-table,.product-table tbody,.product-table tr,.product-table td{display:block;width:100%;}
+.product-table tbody tr{position:relative;padding:var(--space-3);padding-right:52px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2);margin-bottom:var(--space-3);}
+.product-table tbody tr:last-child{margin-bottom:0;}
+.product-table td{padding:0;border:none;margin-bottom:var(--space-2);}
+.product-table td:last-of-type{margin-bottom:0;}
+.product-table td::before{content:attr(data-label);display:block;font-size:var(--text-xs);font-weight:700;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:4px;letter-spacing:.04em;}
+.product-table td[data-role="del"]{position:absolute;top:var(--space-2);right:var(--space-2);width:auto;margin:0;}
+.product-table td[data-role="del"]::before{display:none;}
+.product-table td[data-role="qtd"] input,.product-table td[data-role="un"] select{height:44px;background:var(--color-surface);border-color:var(--color-border);}
+}
+/* Gráficos — visual premium */
+.charts-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4);margin-bottom:var(--space-4);}
+@media(min-width:860px){.charts-grid{grid-template-columns:1fr 1fr;}}
+.chart-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:0 4px 20px rgba(15,76,92,.06);min-width:0;position:relative;overflow:hidden;transition:box-shadow var(--transition),transform var(--transition);}
+.chart-card:hover{box-shadow:0 10px 30px rgba(15,76,92,.12);}
+[data-theme="dark"] .chart-card{box-shadow:0 4px 20px rgba(0,0,0,.3);}
+[data-theme="dark"] .chart-card:hover{box-shadow:0 10px 30px rgba(0,0,0,.5);}
+.chart-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--color-primary),#2a9d8f,var(--color-primary-hover));background-size:200% 100%;animation:shimmer 4s linear infinite;}
+@keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+.chart-title{font-size:var(--text-sm);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text);margin-bottom:var(--space-3);display:flex;align-items:center;gap:8px;}
+.chart-title i{color:var(--color-primary);font-size:1rem;}
+.chart-container{width:100%;min-height:280px;position:relative;}
+@media(min-width:640px){.chart-container{min-height:340px;}}
+.empty-state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--color-text-tertiary);gap:8px;text-align:center;padding:20px;}
+.empty-state i{font-size:2.5rem;opacity:.4;}
+.empty-state p{font-size:var(--text-sm);font-weight:600;max-width:200px;}
+/* Resumo */
+.summary-card{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-hover));color:#fff;border:none;padding:var(--space-5);border-radius:var(--radius-lg);margin-bottom:var(--space-4);box-shadow:0 8px 24px rgba(15,76,92,.2);position:relative;overflow:hidden;}
+.summary-card::before{content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);border-radius:50%;pointer-events:none;}
+.summary-title{font-size:var(--text-sm);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-4);display:flex;align-items:center;gap:8px;position:relative;z-index:1;}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);position:relative;z-index:1;}
+.summary-item{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-md);padding:var(--space-3);text-align:center;}
+.summary-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.summary-value{font-size:clamp(1.25rem,1rem + 1.5vw,2rem);font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+/* Assinatura */
+.signature-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm);margin-bottom:var(--space-4);}
+.signature-hint{font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-3);font-weight:500;display:flex;align-items:center;gap:8px;}
+.signature-hint i{color:var(--color-primary);}
+.signature-pad-wrap{position:relative;background:#fafafa;border:2px dashed var(--color-primary);border-radius:var(--radius-md);overflow:hidden;transition:border-color var(--transition);}
+.signature-pad-wrap:focus-within,.signature-pad-wrap.active{border-color:var(--color-primary-hover);border-style:solid;}
+.signature-pad-wrap::after{content:'ASSINE AQUI';position:absolute;bottom:16px;right:20px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#cbd5e1;pointer-events:none;opacity:.55;}
+#signaturePad{display:block;width:100%;height:240px;touch-action:none;cursor:crosshair;background:#fafafa;}
+@media(min-width:640px){#signaturePad{height:320px;}}
+.signature-actions{display:flex;gap:var(--space-2);margin-top:var(--space-3);flex-wrap:wrap;}
+.signature-actions .btn{flex:1;min-width:140px;min-height:48px;}
+/* Ações */
+.actions-bar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--color-surface);border-top:1px solid var(--color-border);padding:var(--space-3) var(--space-4);padding-bottom:calc(var(--space-3) + var(--safe-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08);}
+.actions-bar-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);}
+@media(min-width:640px){.actions-bar{position:static;box-shadow:none;border-top:none;padding:0;background:transparent;margin-bottom:var(--space-4);}.actions-bar-inner{gap:var(--space-3);}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-4);border:none;border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:700;transition:var(--transition);white-space:nowrap;touch-action:manipulation;}
+.btn:active{transform:scale(.98);}
+.btn i{font-size:1rem;}
+.btn-primary{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-hover));color:#fff;box-shadow:0 4px 12px rgba(15,76,92,.25);}
+.btn-primary:hover{box-shadow:0 6px 16px rgba(15,76,92,.35);transform:translateY(-1px);}
+.btn-success{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.25);}
+.btn-success:hover{box-shadow:0 6px 16px rgba(22,163,74,.35);transform:translateY(-1px);}
+.btn-outline{background:var(--color-surface);border:1px solid var(--color-border);color:var(--color-text-secondary);}
+.btn-outline:hover{background:var(--color-surface-2);border-color:var(--color-primary);color:var(--color-primary);}
+.btn-block{width:100%;}
+@media(max-width:380px){.btn .btn-text{display:none;}.btn i{font-size:1.2rem;}}
+.toast{position:fixed;bottom:calc(var(--actions-h) + var(--safe-bottom) + 16px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--color-text);color:var(--color-bg);padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;box-shadow:var(--shadow-lg);z-index:999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.error{background:var(--color-danger);color:#fff;}
+@media(min-width:640px){.toast{bottom:24px;}}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:1000;padding:var(--space-4);backdrop-filter:blur(4px);}
+.overlay.active{display:grid;}
+.spinner{width:48px;height:48px;border:4px solid var(--color-border);border-top-color:var(--color-primary);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.footer{text-align:center;font-size:var(--text-xs);color:var(--color-text-tertiary);padding:var(--space-6) 0 var(--space-4);line-height:1.6;}
+.mt-4{margin-top:var(--space-4);}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="container topbar-inner">
+<div class="brand">
+<div class="brand-icon"><i class="fas fa-leaf"></i></div>
+<div class="brand-text">
+<h1>Painel de Merenda</h1>
+<small>Jeremoabo · BA</small>
+</div>
+</div>
+<button class="btn-icon" id="themeToggle" aria-label="Alternar tema">
+<i class="fas fa-moon"></i>
+</button>
+</div>
+</header>
+<main class="container">
+<div class="alerts">
+<div class="alert alert-warning">
+<i class="fas fa-clock"></i>
+<div>
+<strong>Entrega até 12h — sexta-feira.</strong>
+Pedidos após esse horário não entram na rota da semana.
+</div>
+</div>
+<div class="alert alert-danger">
+<i class="fas fa-exclamation-triangle"></i>
+<div>
+<strong>Sem a lista do responsável não há compra nem entrega na Central.</strong>
+Envie o pedido para garantir a merenda escolar.
+</div>
+</div>
+</div>
+<section class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-id-card"></i> Identificação</span></div>
+<div class="form-grid">
+<div class="field">
+<label for="diretor">Diretor(a) responsável <span class="req">*</span></label>
+<div class="suggest-wrap">
+<input type="text" id="diretor" placeholder="Ex: João Batista Silva" autocomplete="off" />
+<div class="suggestions-list" id="sugDiretor" role="listbox"></div>
+</div>
+</div>
+<div class="field">
+<label for="escola">Escola <span class="req">*</span></label>
+<div class="suggest-wrap">
+<input type="text" id="escola" placeholder="Ex: Colégio Municipal São João Batista" autocomplete="off" />
+<div class="suggestions-list" id="sugEscola" role="listbox"></div>
+</div>
+</div>
+<div class="field">
+<label for="dataPedido">Data</label>
+<input type="date" id="dataPedido" />
+</div>
+<div class="field">
+<label for="mes">Mês</label>
+<select id="mes"></select>
+</div>
+<div class="field">
+<label for="semana">Semana</label>
+<select id="semana">
+<option>1ª Semana</option><option>2ª Semana</option><option>3ª Semana</option><option>4ª Semana</option><option>5ª Semana</option>
+</select>
+</div>
+</div>
+</section>
+<section class="card">
+<div class="card-header">
+<span class="card-title"><i class="fas fa-carrot"></i> Produtos</span>
+<div style="display:flex; gap:8px; align-items:center;">
+<span class="badge" id="itemCount">0 itens</span>
+</div>
+</div>
+<table class="product-table" aria-label="Lista de produtos">
+<thead>
+<tr><th>Alimento</th><th style="width:120px;">Qtd.</th><th style="width:130px;">Unidade</th><th style="width:52px;"></th></tr>
+</thead>
+<tbody id="productBody"></tbody>
+</table>
+<button class="btn btn-outline btn-block mt-4" id="addProductBtn">
+<i class="fas fa-plus"></i> Adicionar produto
+</button>
+</section>
+<div class="charts-grid">
+<div class="chart-card">
+<div class="chart-title"><i class="fas fa-chart-pie"></i> Distribuição por unidade</div>
+<div id="chartDonut" class="chart-container"></div>
+</div>
+<div class="chart-card">
+<div class="chart-title"><i class="fas fa-trophy"></i> Ranking completo por quantidade</div>
+<div id="chartRanking" class="chart-container"></div>
+</div>
+</div>
+<div class="summary-card">
+<div class="summary-title"><i class="fas fa-clipboard-check"></i> Resumo do pedido</div>
+<div class="summary-grid">
+<div class="summary-item"><div class="summary-label">Itens no pedido</div><div class="summary-value" id="sumItens">0</div></div>
+<div class="summary-item"><div class="summary-label">Total de unidades</div><div class="summary-value" id="sumTotal">0</div></div>
+<div class="summary-item"><div class="summary-label">Unid. distintas</div><div class="summary-value" id="sumUnid">0</div></div>
+</div>
+</div>
+<section class="signature-card">
+<div class="card-header"><span class="card-title"><i class="fas fa-signature"></i> Assinatura digital do diretor</span></div>
+<p class="signature-hint"><i class="fas fa-hand-pointer"></i> Assine no espaço grande abaixo — use o mouse ou o dedo.</p>
+<div class="signature-pad-wrap" id="signatureWrap"><canvas id="signaturePad" width="800" height="320"></canvas></div>
+<div class="signature-actions"><button class="btn btn-outline" id="clearSignatureBtn"><i class="fas fa-eraser"></i> Limpar assinatura</button></div>
+</section>
+<div class="actions-bar">
+<div class="actions-bar-inner">
+<button class="btn btn-primary" id="pdfBtn"><i class="fas fa-file-pdf"></i><span class="btn-text">Gerar PDF</span></button>
+<button class="btn btn-success" id="whatsappBtn"><i class="fab fa-whatsapp"></i><span class="btn-text">Enviar ao nutricionista</span></button>
+</div>
+</div>
+<div class="mt-4"><button class="btn btn-outline btn-block" id="clearBtn"><i class="fas fa-trash-alt"></i> Limpar pedido</button></div>
+<footer class="footer">Portal da Transparência de Jeremoabo · CNPJ: 13.809.041/0001-75</footer>
+</main>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="spinner"></div></div>
+<script>
+/* ============================================================
+   BANCOS DE DADOS
+   ============================================================ */
+const UNIDADES=['kg','dz','unid','unidades','molhos','cx','pct','L','g'];
+const MESES_LONGO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+const ALIMENTOS_DB = [
+/* ── FRUTAS ── */
+{nome:'Abacate',un:'kg'},{nome:'Abacaxi',un:'unid'},{nome:'Acerola',un:'kg'},
+{nome:'Banana',un:'dz'},{nome:'Banana prata',un:'dz'},{nome:'Cajá',un:'kg'},
+{nome:'Caju',un:'kg'},{nome:'Goiaba',un:'kg'},{nome:'Graviola',un:'unid'},
+{nome:'Laranja',un:'unid'},{nome:'Limão',un:'kg'},{nome:'Maçã',un:'unid'},
+{nome:'Mamão',un:'unid'},{nome:'Manga',un:'kg'},{nome:'Maracujá',un:'kg'},
+{nome:'Melancia',un:'unid'},{nome:'Melão',un:'unid'},{nome:'Morango',un:'cx'},
+{nome:'Murici',un:'kg'},{nome:'Pera',un:'unid'},{nome:'Pinha',un:'unid'},
+{nome:'Pitanga',un:'kg'},{nome:'Seriguela',un:'kg'},{nome:'Tangerina',un:'kg'},
+{nome:'Umbu',un:'kg'},{nome:'Uva',un:'cx'},
+
+/* ── LEGUMES, VERDURAS E RAÍZES ── */
+{nome:'Abóbora (jerimum)',un:'kg'},{nome:'Abobrinha',un:'kg'},{nome:'Acelga',un:'unid'},
+{nome:'Agrião',un:'molhos'},{nome:'Aipim/Mandioca',un:'kg'},{nome:'Alface',un:'unid'},
+{nome:'Alho',un:'kg'},{nome:'Batata',un:'kg'},{nome:'Batata doce',un:'kg'},
+{nome:'Berinjela',un:'kg'},{nome:'Beterraba',un:'kg'},{nome:'Brócolis',un:'unid'},
+{nome:'Cebola',un:'kg'},{nome:'Cebolinha',un:'molhos'},{nome:'Cenoura',un:'kg'},
+{nome:'Chuchu',un:'kg'},{nome:'Coentro',un:'molhos'},{nome:'Couve',un:'molhos'},
+{nome:'Couve-flor',un:'unid'},{nome:'Espinafre',un:'molhos'},{nome:'Inhame',un:'kg'},
+{nome:'Macaxeira',un:'kg'},{nome:'Maxixe',un:'kg'},{nome:'Pepino',un:'kg'},
+{nome:'Pimentão',un:'kg'},{nome:'Quiabo',un:'kg'},{nome:'Repolho',un:'unid'},
+{nome:'Rúcula',un:'molhos'},{nome:'Salsa',un:'molhos'},{nome:'Tomate',un:'kg'},
+{nome:'Xuxu',un:'kg'},
+
+/* ── CARNES, FRANGOS, PEIXES E OVOS (LICITAÇÕES PNAE) ── */
+{nome:'Carne bovina (acém)',un:'kg'},{nome:'Carne bovina (músculo)',un:'kg'},
+{nome:'Carne bovina (patinho)',un:'kg'},{nome:'Carne de bode',un:'kg'},
+{nome:'Carne de caprino',un:'kg'},{nome:'Carne de frango (coxa)',un:'kg'},
+{nome:'Carne de frango (sobrecoxa)',un:'kg'},{nome:'Carne de frango (peito)',un:'kg'},
+{nome:'Carne de frango (filé)',un:'kg'},{nome:'Carne de porco',un:'kg'},
+{nome:'Carne de peixe (tilápia)',un:'kg'},{nome:'Carne de peixe (pescada)',un:'kg'},
+{nome:'Fígado bovino',un:'kg'},{nome:'Frango inteiro',un:'kg'},
+{nome:'Moela de frango',un:'kg'},{nome:'Ovos',un:'dz'},
+{nome:'Sardinha',un:'kg'},{nome:'Sardinha em lata',un:'cx'},
+
+/* ── GRÃOS, CEREAIS E FARINÁCEOS ── */
+{nome:'Arroz',un:'kg'},{nome:'Arroz integral',un:'kg'},{nome:'Aveia',un:'kg'},
+{nome:'Canjica',un:'kg'},{nome:'Farinha de mandioca',un:'kg'},
+{nome:'Farinha de trigo',un:'kg'},{nome:'Feijão',un:'kg'},
+{nome:'Feijão verde',un:'kg'},{nome:'Fubá',un:'kg'},{nome:'Macarrão',un:'kg'},
+{nome:'Milho verde',un:'unid'},{nome:'Pipoca',un:'kg'},
+
+/* ── LATICÍNIOS ── */
+{nome:'Doce de leite',un:'kg'},{nome:'Iogurte',un:'unid'},{nome:'Leite em pó',un:'kg'},
+{nome:'Leite integral',un:'L'},{nome:'Manteiga',un:'kg'},
+{nome:'Queijo coalho',un:'kg'},{nome:'Queijo mussarela',un:'kg'},
+{nome:'Requeijão',un:'unid'},
+
+/* ── OUTROS ── */
+{nome:'Achocolatado',un:'kg'},{nome:'Açúcar',un:'kg'},{nome:'Biscoito',un:'pct'},
+{nome:'Café',un:'kg'},{nome:'Extrato de tomate',un:'cx'},{nome:'Mel',un:'kg'},
+{nome:'Molho de tomate',un:'cx'},{nome:'Óleo de soja',un:'L'},
+{nome:'Polpa de fruta',un:'kg'},{nome:'Sal',un:'kg'},{nome:'Suco',un:'L'},
+{nome:'Vinagre',un:'L'}
+];
+
+const DIRETORES_DB = [
+'Adriana Carla Lima Chaves','Antônio Marques da Silva','Degivaldo Varjão de Sá',
+'Elienai Pereira de Santana Silva','Irailza Santana Matos','Ismenia da Silva Queiroz',
+'Kátia do Nascimento Conceição','Leandro de Souza Nascimento','Maria Adriana de Souza',
+'Maria Edivânia Oliveira do Nascimento','Maria José de Andrade Santana','Maria José Vieira de Menezes',
+'Maria Letícia Souza Carvalho','Marinaldo Alves da Silva','Nadja Miriam Carvalho Almeida',
+'Natalício da Silva','Noêmia Maria de Jesus Teixeira Varjão','Patrícia Bonfim Souza',
+'Raquel Souza Silva','Renata da Silva Oliveira','Rita Carvalho dos Santos Andrade',
+'Rogean dos Santos','Rosania Conceição Campos Lima','Rosilene Ferreira Damasceno',
+'Samuel Bomfim dos Passos','Stenia da Silva Queiroz','Vangivaldo Jesus dos Santos',
+'Vislane Lima Carvalho'
+].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+
+const ESCOLAS_DB = [
+'Colégio Municipal São João Batista','Escola Evaristo Cardoso Varjão',
+'Escola Reunidas Coronel João Sá (Colégio Maria Luzia)','Escola Dr. Carvalho Sá',
+'Escola Municipal João Paulo II','Creche Vila de Brotas','Escola/Creche Senhor do Bonfim',
+'Escola Municipal Juliana Melo','Escola Monsenhor José Magalhães','Escola/Creche José Nolasco',
+'Escola Municipal Menino Jesus','Creche João Paulo II','Creche José Lourenço de Carvalho',
+'Escola Municipal João Ribeiro da Silva','Escola Municipal Antônio Souza','Creche Irmã Dulce',
+'Escola Municipal Manoel de Oliveira','Colégio Municipal José Araújo de Souza',
+'Escola Municipal Antenor Neto','Colégio Luís Eduardo Magalhães',
+'Escola Municipal Cordolino Cerqueira Campos','Escola Municipal Dr. Ailton José de Brito',
+'Escola Municipal Manoel Carvalho de Santana','Escola Municipal Antenor Amaro Neto'
+].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+
+let produtos = [{nome:'',qtd:'',un:'kg'},{nome:'',qtd:'',un:'kg'},{nome:'',qtd:'',un:'kg'}];
+const $=(s)=>document.querySelector(s);
+const fmtQtd=(v)=>v.toLocaleString('pt-BR',{maximumFractionDigits:3});
+const dataLonga=(d)=>`${String(d.getDate()).padStart(2,'0')} de ${MESES_LONGO[d.getMonth()]} de ${d.getFullYear()}`;
+
+/* ============================================================
+   TEMA
+   ============================================================ */
+const htmlEl=document.documentElement;
+const themeToggle=$('#themeToggle');
+const savedTheme=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+htmlEl.dataset.theme=savedTheme;
+updateThemeIcon(savedTheme);
+themeToggle.addEventListener('click',()=>{
+const next=htmlEl.dataset.theme==='light'?'dark':'light';
+htmlEl.dataset.theme=next;
+localStorage.setItem('theme',next);
+updateThemeIcon(next);
+renderCharts();
+});
+function updateThemeIcon(t){themeToggle.innerHTML=t==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';}
+
+/* ============================================================
+   QR CODE
+   ============================================================ */
+let qrCodeImg=null;
+if(typeof QRCode!=='undefined'){
+QRCode.toDataURL('https://www.jeremoabo.ba.gov.br',{width:220,margin:0,color:{dark:'#0f4c5c',light:'#ffffff'}}).then(url=>{qrCodeImg=url;}).catch(()=>{});
+}
+
+/* ============================================================
+   AUTOCOMPLETE
+   ============================================================ */
+function matchScore(name,term){
+const lower=name.toLowerCase();
+const t=term.toLowerCase();
+if(lower.startsWith(t))return 0;
+const words=lower.split(/\s+/);
+if(words.some(w=>w.startsWith(t)))return 1;
+if(lower.includes(t))return 2;
+return -1;
+}
+function highlightMatch(name,term){
+const lower=name.toLowerCase();
+const t=term.toLowerCase();
+let idx=lower.indexOf(t);
+if(idx<0)return name;
+return name.slice(0,idx)+'<strong>'+name.slice(idx,idx+t.length)+'</strong>'+name.slice(idx+t.length);
+}
+function setupNameAutocomplete(inputId,listId,data,iconClass){
+const input=document.getElementById(inputId);
+const list=document.getElementById(listId);
+if(!input||!list)return;
+let selectedIndex=-1;
+function close(){list.classList.remove('show');selectedIndex=-1;}
+function open(){
+const term=input.value.toLowerCase().trim();
+if(!term){close();return;}
+const filtered=data
+.map(name=>({name,score:matchScore(name,term)}))
+.filter(x=>x.score>=0)
+.sort((a,b)=>a.score - b.score || a.name.localeCompare(b.name,'pt-BR'))
+.map(x=>x.name);
+if(!filtered.length){close();return;}
+list.innerHTML='';
+filtered.slice(0,25).forEach((name,idx)=>{
+const div=document.createElement('div');
+div.dataset.rawName=name;
+div.dataset.index=idx;
+div.innerHTML=`<i class="fas ${iconClass}"></i><span>${highlightMatch(name,term)}</span>`;
+const handleSelect=(e)=>{
+e.preventDefault();e.stopPropagation();
+input.value=name;
+input.classList.remove('error');
+close();
+if(typeof updateAll==='function')updateAll();
+setTimeout(()=>input.focus(),0);
+};
+div.addEventListener('mousedown',handleSelect);
+div.addEventListener('touchstart',handleSelect,{passive:false});
+list.appendChild(div);
+});
+list.classList.add('show');
+selectedIndex=-1;
+}
+input.addEventListener('input',open);
+input.addEventListener('focus',()=>{if(input.value.trim())open();});
+input.addEventListener('blur',()=>setTimeout(close,200));
+input.addEventListener('keydown',(e)=>{
+if(!list.classList.contains('show')){
+if(e.key==='ArrowDown'){open();}
+return;
+}
+const items=list.querySelectorAll('div');
+if(!items.length)return;
+if(e.key==='ArrowDown'){
+e.preventDefault();
+selectedIndex=Math.min(selectedIndex+1,items.length-1);
+items.forEach((it,i)=>it.classList.toggle('selected',i===selectedIndex));
+items[selectedIndex].scrollIntoView({block:'nearest'});
+}else if(e.key==='ArrowUp'){
+e.preventDefault();
+selectedIndex=Math.max(selectedIndex-1,0);
+items.forEach((it,i)=>it.classList.toggle('selected',i===selectedIndex));
+items[selectedIndex].scrollIntoView({block:'nearest'});
+}else if(e.key==='Enter'&&selectedIndex>=0){
+e.preventDefault();
+input.value=items[selectedIndex].dataset.rawName;
+input.classList.remove('error');
+close();
+if(typeof updateAll==='function')updateAll();
+}else if(e.key==='Escape'){close();}
+});
+}
+
+/* ============================================================
+   PRODUTOS
+   ============================================================ */
+const productBody=$('#productBody');
+function renderProducts(){
+productBody.innerHTML='';
+produtos.forEach((p,i)=>{
+const tr=document.createElement('tr');
+const tdNome=document.createElement('td');
+tdNome.dataset.label='Alimento';
+tdNome.dataset.role='nome';
+const wrap=document.createElement('div');
+wrap.className='suggest-wrap';
+const inNome=document.createElement('input');
+inNome.type='text';
+inNome.value=p.nome;
+inNome.placeholder='Digite a 1ª letra...';
+inNome.autocomplete='off';
+const sug=document.createElement('div');
+sug.className='suggestions-list';
+wrap.appendChild(inNome);wrap.appendChild(sug);
+tdNome.appendChild(wrap);
+inNome.addEventListener('input',e=>{produtos[i].nome=e.target.value;openSuggestions(inNome,sug,i);updateAll();});
+inNome.addEventListener('focus',()=>{if(inNome.value.trim())openSuggestions(inNome,sug,i);});
+inNome.addEventListener('blur',()=>setTimeout(()=>sug.classList.remove('show'),180));
+const tdQtd=document.createElement('td');
+tdQtd.dataset.label='Quantidade';
+tdQtd.dataset.role='qtd';
+const inQtd=document.createElement('input');
+inQtd.type='number';
+inQtd.min='0';inQtd.step='any';inQtd.inputMode='decimal';
+inQtd.value=p.qtd;
+inQtd.placeholder='0';
+inQtd.addEventListener('input',e=>{produtos[i].qtd=e.target.value;updateAll();});
+tdQtd.appendChild(inQtd);
+const tdUn=document.createElement('td');
+tdUn.dataset.label='Unidade';
+tdUn.dataset.role='un';
+const selUn=document.createElement('select');
+UNIDADES.forEach(u=>{
+const op=document.createElement('option');
+op.value=u;op.textContent=u;
+if(u===p.un)op.selected=true;
+selUn.appendChild(op);
+});
+selUn.addEventListener('change',e=>{produtos[i].un=e.target.value;updateAll();});
+tdUn.appendChild(selUn);
+const tdDel=document.createElement('td');
+tdDel.dataset.role='del';
+const btnDel=document.createElement('button');
+btnDel.className='btn-remove';
+btnDel.innerHTML='<i class="fas fa-times"></i>';
+btnDel.setAttribute('aria-label','Remover produto');
+btnDel.addEventListener('click',()=>{produtos.splice(i,1);renderProducts();});
+tdDel.appendChild(btnDel);
+tr.append(tdNome,tdQtd,tdUn,tdDel);
+productBody.appendChild(tr);
+});
+updateAll();
+}
+function openSuggestions(input,list,index){
+const term=input.value.toLowerCase().trim();
+if(!term){list.classList.remove('show');return;}
+/* Ordenação: itens que COMEÇAM com o termo vêm primeiro;
+   depois, ordem alfabética pt-BR. */
+const filtered=ALIMENTOS_DB
+.filter(a=>a.nome.toLowerCase().includes(term))
+.sort((a,b)=>{
+const aLower=a.nome.toLowerCase();
+const bLower=b.nome.toLowerCase();
+const aStarts=aLower.startsWith(term);
+const bStarts=bLower.startsWith(term);
+if(aStarts&&!bStarts)return -1;
+if(!aStarts&&bStarts)return 1;
+return aLower.localeCompare(bLower,'pt-BR');
+});
+if(!filtered.length){list.classList.remove('show');return;}
+list.innerHTML='';
+filtered.slice(0,15).forEach(a=>{
+const div=document.createElement('div');
+div.innerHTML=`<span>${highlightMatch(a.nome,term)}</span><span class="un-tag">${a.un}</span>`;
+div.addEventListener('mousedown',e=>{
+e.preventDefault();
+input.value=a.nome;
+produtos[index].nome=a.nome;
+produtos[index].un=a.un;
+const row=input.closest('tr');
+const selUn=row.querySelector('select');
+if(selUn)selUn.value=a.un;
+list.classList.remove('show');
+updateAll();
+input.focus();
+});
+list.appendChild(div);
+});
+list.classList.add('show');
+}
+function validItems(){
+return produtos.map(p=>({nome:(p.nome||'').trim(),qtd:parseFloat(String(p.qtd).replace(',','.'))||0,un:p.un})).filter(p=>p.nome&&p.qtd>0);
+}
+function updateAll(){
+const items=validItems();
+$('#itemCount').textContent=`${items.length} ${items.length===1?'item':'itens'}`;
+$('#sumItens').textContent=items.length;
+$('#sumTotal').textContent=fmtQtd(items.reduce((a,it)=>a+it.qtd,0));
+$('#sumUnid').textContent=new Set(items.map(it=>it.un)).size;
+renderCharts();
+}
+
+/* ============================================================
+   GRÁFICOS — DONUT (distribuição por unidade) + RANKING
+   ============================================================ */
+let donutChart=null;
+let rankingChart=null;
+
+function chartHeight(){return window.innerWidth<640?280:340;}
+
+function renderCharts(){
+const items=validItems();
+const isDark=htmlEl.dataset.theme==='dark';
+const textColor=isDark?'#d4e0e8':'#5f6b7a';
+
+/* ---------- 1. DONUT: Distribuição por unidade ---------- */
+const unitMap={};
+items.forEach(it=>{unitMap[it.un]=(unitMap[it.un]||0)+it.qtd;});
+const donutLabels=Object.keys(unitMap);
+const donutSeries=Object.values(unitMap);
+const donutEl=document.querySelector('#chartDonut');
+if(donutChart){donutChart.destroy();donutChart=null;}
+donutEl.innerHTML='';
+
+if(donutLabels.length===0){
+donutEl.innerHTML='<div class="empty-state"><i class="fas fa-chart-pie"></i><p>Adicione itens para ver a distribuição</p></div>';
+}else{
+const total=donutSeries.reduce((a,b)=>a+b,0);
+const baseColors = isDark
+  ? ['#5cc7dc','#7ad5e7','#a78bfa','#fbbf24','#f87171','#34d399','#f472b6','#60a5fa','#facc15']
+  : ['#0f4c5c','#2a9d8f','#e9c46a','#f4a261','#e76f51','#264653','#8ab17d','#d62828','#003049'];
+const gradTo = isDark
+  ? ['#7ad5e7','#a78bfa','#fbbf24','#f87171','#34d399','#5cc7dc','#60a5fa','#facc15','#f472b6']
+  : ['#2a9d8f','#e9c46a','#f4a261','#e76f51','#264653','#8ab17d','#d62828','#003049','#0f4c5c'];
+
+donutChart = new ApexCharts(donutEl, {
+chart:{
+  type:'donut',
+  height:chartHeight(),
+  fontFamily:'Inter, sans-serif',
+  animations:{
+    enabled:true,
+    speed:900,
+    animateGradually:{enabled:true, delay:180},
+    dynamicAnimation:{enabled:true, speed:600}
+  },
+  toolbar:{show:false},
+  dropShadow:{enabled:true, top:4, left:2, blur:8, opacity:.12, color:'#0f4c5c'}
+},
+labels: donutLabels,
+series: donutSeries,
+colors: baseColors,
+stroke:{ width:4, colors:[isDark?'#0f2330':'#ffffff'] },
+plotOptions:{
+  pie:{
+    expandOnClick:true,
+    donut:{
+      size:'74%',
+      background:'transparent',
+      labels:{
+        show:true,
+        name:{
+          show:true,
+          fontSize:'14px',
+          fontWeight:700,
+          color:textColor,
+          offsetY:-10,
+          formatter:()=> ''
+        },
+        value:{
+          show:true,
+          fontSize:'28px',
+          fontWeight:900,
+          color:isDark?'#ffffff':'#0f4c5c',
+          offsetY:8,
+          formatter:(val)=> fmtQtd(parseFloat(val))
+        },
+        total:{
+          show:true,
+          label:'TOTAL',
+          fontSize:'11px',
+          fontWeight:800,
+          color:textColor,
+          formatter:()=> fmtQtd(total)
+        }
+      }
+    }
+  }
+},
+dataLabels:{ enabled:false },
+legend:{
+  position:'bottom',
+  horizontalAlign:'center',
+  fontSize:'12px',
+  fontWeight:600,
+  labels:{ colors:textColor },
+  markers:{ width:10, height:10, radius:5, offsetX:-2 },
+  itemMargin:{ horizontal:10, vertical:6 },
+  formatter: (seriesName, opts) => {
+    const val = opts.w.globals.series[opts.seriesIndex];
+    return seriesName + ' · ' + fmtQtd(val);
+  }
+},
+tooltip:{
+  theme: isDark?'dark':'light',
+  y:{ formatter:v=>fmtQtd(v) }
+},
+fill:{
+  type:'gradient',
+  gradient:{
+    shade:'light',
+    type:'diagonal',
+    shadeIntensity:.15,
+    gradientToColors: gradTo,
+    inverseColors:false,
+    opacityFrom:1,
+    opacityTo:.9,
+    stops:[0,100]
+  }
+},
+theme:{ mode:isDark?'dark':'light' }
+});
+donutChart.render();
+}
+
+/* ---------- 2. RANKING: todos os itens, ordenado por qtd ---------- */
+const sorted=[...items].sort((a,b)=>b.qtd-a.qtd);
+const rankEl=document.querySelector('#chartRanking');
+if(rankingChart){rankingChart.destroy();rankingChart=null;}
+rankEl.innerHTML='';
+
+if(sorted.length===0){
+rankEl.innerHTML='<div class="empty-state"><i class="fas fa-trophy"></i><p>Adicione itens para ver o ranking</p></div>';
+}else{
+const h = Math.min(600, Math.max(280, sorted.length * 34));
+rankingChart = new ApexCharts(rankEl, {
+chart:{
+  type:'bar',
+  height:h,
+  fontFamily:'Inter, sans-serif',
+  animations:{ enabled:true, speed:800, dynamicAnimation:{enabled:true, speed:500} },
+  toolbar:{show:false},
+  dropShadow:{ enabled:true, top:2, left:2, blur:6, opacity:.1, color:'#0f4c5c' }
+},
+series:[{ name:'Quantidade', data: sorted.map(it=>it.qtd) }],
+xaxis:{
+  categories: sorted.map(it=>it.nome),
+  labels:{ style:{ colors:textColor, fontSize:'11px', fontWeight:600 } }
+},
+yaxis:{ labels:{ style:{ colors:textColor, fontSize:'11px', fontWeight:600 } } },
+colors:[ isDark?'#5cc7dc':'#0f4c5c' ],
+plotOptions:{
+  bar:{
+    horizontal:true,
+    borderRadius:10,
+    borderRadiusApplication:'end',
+    barHeight:'62%',
+    distributed:false
+  }
+},
+fill:{
+  type:'gradient',
+  gradient:{
+    shade:'light',
+    type:'horizontal',
+    shadeIntensity:.35,
+    gradientToColors:[ isDark?'#7ad5e7':'#2a9d8f' ],
+    inverseColors:false,
+    opacityFrom:1,
+    opacityTo:1,
+    stops:[0,100]
+  }
+},
+dataLabels:{
+  enabled:true,
+  offsetX:-8,
+  style:{ fontSize:'11px', fontWeight:800, colors:['#fff'] },
+  formatter: v => fmtQtd(v)
+},
+grid:{
+  borderColor: isDark?'#234254':'#e4e7ec',
+  strokeDashArray:4,
+  padding:{ right:20 }
+},
+theme:{ mode:isDark?'dark':'light' },
+tooltip:{
+  theme: isDark?'dark':'light',
+  y:{ formatter:v=>fmtQtd(v) }
+}
+});
+rankingChart.render();
+}
+}
+
+let resizeTimer;
+window.addEventListener('resize',()=>{
+clearTimeout(resizeTimer);
+resizeTimer=setTimeout(()=>{renderCharts();},250);
+});
+
+/* ============================================================
+   VALIDAÇÃO
+   ============================================================ */
+function validateBeforeAction(){
+const diretorEl=$('#diretor');
+const escolaEl=$('#escola');
+const diretor=diretorEl.value.trim();
+const escola=escolaEl.value.trim();
+const items=validItems();
+
+diretorEl.classList.remove('error');
+escolaEl.classList.remove('error');
+
+if(!diretor){
+  diretorEl.classList.add('error');
+  diretorEl.focus();
+  showToast('⚠️ Preencha o nome do(a) diretor(a).','error');
+  return false;
+}
+if(!escola){
+  escolaEl.classList.add('error');
+  escolaEl.focus();
+  showToast('⚠️ Preencha o nome da escola.','error');
+  return false;
+}
+if(!items.length){
+  showToast('⚠️ Adicione pelo menos 1 produto com quantidade.','error');
+  return false;
+}
+return true;
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+$('#addProductBtn').addEventListener('click',()=>{
+produtos.push({nome:'',qtd:'',un:'kg'});
+renderProducts();
+const inputs=productBody.querySelectorAll('input[type="text"]');
+if(inputs.length)inputs[inputs.length-1].focus();
+});
+
+$('#clearBtn').addEventListener('click',()=>{
+if(!confirm('Limpar todo o pedido?'))return;
+produtos=[{nome:'',qtd:'',un:'kg'},{nome:'',qtd:'',un:'kg'},{nome:'',qtd:'',un:'kg'}];
+$('#diretor').value='';
+$('#escola').value='';
+$('#diretor').classList.remove('error');
+$('#escola').classList.remove('error');
+clearSignature();
+renderProducts();
+showToast('Pedido limpo.');
+});
+
+['diretor','escola','dataPedido','mes','semana'].forEach(id=>{
+const el=document.getElementById(id);
+el.addEventListener('input',()=>{el.classList.remove('error');updateAll();});
+el.addEventListener('change',updateAll);
+});
+
+let toastTimer;
+function showToast(msg,type){
+const t=$('#toast');
+t.textContent=msg;
+t.classList.toggle('error', type==='error');
+t.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ============================================================
+   ASSINATURA
+   ============================================================ */
+const canvas=$('#signaturePad');
+const ctx=canvas.getContext('2d');
+const wrap=$('#signatureWrap');
+let drawing=false;
+let hasSignature=false;
+function resizeSignatureCanvas(){
+const rect=canvas.getBoundingClientRect();
+canvas.width=rect.width*2;
+canvas.height=rect.height*2;
+ctx.setTransform(1,0,0,1,0,0);
+ctx.scale(2,2);
+ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
+ctx.strokeStyle='#0f4c5c';
+}
+setTimeout(resizeSignatureCanvas,120);
+let sigResizeTimer;
+window.addEventListener('resize',()=>{
+clearTimeout(sigResizeTimer);
+sigResizeTimer=setTimeout(()=>{
+const prev=hasSignature?canvas.toDataURL():null;
+resizeSignatureCanvas();
+if(prev&&hasSignature){
+const img=new Image();
+img.onload=()=>{const r=canvas.getBoundingClientRect();ctx.drawImage(img,0,0,r.width,r.height);};
+img.src=prev;
+}
+},300);
+});
+function getPos(e){
+const rect=canvas.getBoundingClientRect();
+const t=e.touches?e.touches[0]:e;
+const sx=canvas.width/rect.width;
+const sy=canvas.height/rect.height;
+return{x:(t.clientX-rect.left)*sx/2,y:(t.clientY-rect.top)*sy/2};
+}
+function startDraw(e){drawing=true;hasSignature=true;wrap.classList.add('active');const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}
+function moveDraw(e){if(!drawing)return;const p=getPos(e);ctx.lineTo(p.x,p.y);ctx.stroke();}
+function endDraw(){drawing=false;}
+canvas.addEventListener('mousedown',startDraw);
+canvas.addEventListener('mousemove',moveDraw);
+canvas.addEventListener('mouseup',endDraw);
+canvas.addEventListener('mouseout',endDraw);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();startDraw(e);},{passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();moveDraw(e);},{passive:false});
+canvas.addEventListener('touchend',e=>{e.preventDefault();endDraw();},{passive:false});
+function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);hasSignature=false;wrap.classList.remove('active');}
+$('#clearSignatureBtn').addEventListener('click',()=>{clearSignature();showToast('Assinatura limpa.');});
+
+/* ============================================================
+   PDF
+   ============================================================ */
+function buildPDF(){
+const{jsPDF}=window.jspdf;
+const doc=new jsPDF({unit:'pt',format:'a4'});
+doc.setFillColor(15,76,92);
+doc.rect(0,0,595,80,'F');
+doc.setFillColor(42,157,143);
+doc.rect(0,80,595,4,'F');
+doc.setTextColor(255,255,255);
+doc.setFont('helvetica','bold');
+doc.setFontSize(18);
+doc.text('PREFEITURA DE JEREMOABO',40,35);
+doc.setFontSize(11);
+doc.setFont('helvetica','normal');
+doc.text('Secretaria de Educação · Merenda Escolar',40,55);
+const dataPed=$('#dataPedido').value;
+const dataCab=dataPed?new Date(dataPed+'T12:00:00'):new Date();
+doc.setTextColor(0,0,0);
+doc.setFontSize(10);
+doc.text(`Jeremoabo (BA), ${dataLonga(dataCab)}`,40,110);
+doc.setFont('helvetica','bold');
+doc.setFontSize(14);
+doc.text('LISTA DE HORTIFRUTI',40,135);
+const escola=$('#escola').value.trim()||'Não informada';
+const diretor=$('#diretor').value.trim()||'Não informado';
+const semana=$('#semana').value;
+doc.setFontSize(10);
+doc.setFont('helvetica','normal');
+doc.text(`Escola: ${escola}`,40,155);
+doc.text(`Diretor(a): ${diretor}`,40,170);
+doc.text(`Semana: ${semana}`,40,185);
+const items=validItems();
+let y=210;
+doc.setFillColor(15,76,92);
+doc.rect(40,y-12,515,20,'F');
+doc.setTextColor(255,255,255);
+doc.setFont('helvetica','bold');
+doc.setFontSize(10);
+doc.text('ALIMENTO',48,y+2);
+doc.text('QUANTIDADE',355,y+2);
+y+=16;
+doc.setTextColor(0,0,0);
+doc.setFont('helvetica','normal');
+items.forEach((it,idx)=>{
+if(y>710){doc.addPage();y=40;}
+if(idx%2===0){doc.setFillColor(245,247,249);doc.rect(40,y-10,515,16,'F');}
+doc.setTextColor(0,0,0);
+doc.text(it.nome,48,y+2);
+doc.text(`${fmtQtd(it.qtd)} ${it.un}`,355,y+2);
+y+=16;
+});
+doc.setDrawColor(15,76,92);
+doc.setLineWidth(1);
+doc.rect(40,198,515,y-198);
+if(y>640){doc.addPage();y=40;}
+y+=24;
+doc.setFont('helvetica','bold');
+doc.setFontSize(11);
+doc.setTextColor(15,76,92);
+doc.text('RESUMO VISUAL · TOP 5 ITENS',40,y);
+y+=16;
+const sorted=[...items].sort((a,b)=>b.qtd-a.qtd).slice(0,5);
+const maxQtd=sorted.length?Math.max(...sorted.map(t=>t.qtd)):1;
+const barMaxW=280;
+sorted.forEach((it,idx)=>{
+const rowY=y+idx*20;
+doc.setFillColor(230,240,243);
+doc.rect(140,rowY-9,barMaxW,14,'F');
+const w=(it.qtd/maxQtd)*barMaxW;
+doc.setFillColor(42,157,143);
+doc.rect(140,rowY-9,w,14,'F');
+doc.setFont('helvetica','normal');
+doc.setFontSize(9);
+doc.setTextColor(0,0,0);
+doc.text(it.nome.substring(0,22),40,rowY);
+doc.text(`${fmtQtd(it.qtd)} ${it.un}`,430,rowY);
+});
+y+=sorted.length*20+20;
+if(y>700){doc.addPage();y=40;}
+doc.setFillColor(245,247,249);
+doc.rect(40,y,515,40,'F');
+doc.setFont('helvetica','bold');
+doc.setFontSize(10);
+doc.setTextColor(15,76,92);
+doc.text(`Itens no pedido: ${items.length}`,52,y+16);
+doc.text(`Total de unidades: ${fmtQtd(items.reduce((a,i)=>a+i.qtd,0))}`,200,y+16);
+doc.text(`Unid. distintas: ${new Set(items.map(i=>i.un)).size}`,400,y+16);
+doc.setTextColor(0,0,0);
+y+=70;
+if(y>640){doc.addPage();y=40;}
+if(hasSignature&&canvas){
+try{
+const sigData=canvas.toDataURL('image/png');
+doc.addImage(sigData,'PNG',200,y-10,200,80);
+}catch(e){}
+}
+doc.setDrawColor(15,76,92);
+doc.setLineWidth(1);
+doc.line(200,y+76,400,y+76);
+doc.setFont('helvetica','bold');
+doc.setFontSize(10);
+doc.setTextColor(0,0,0);
+doc.text(diretor,300,y+90,{align:'center'});
+doc.setFont('helvetica','normal');
+doc.setFontSize(9);
+doc.setTextColor(95,107,122);
+doc.text('Diretor(a) responsável',300,y+102,{align:'center'});
+if(qrCodeImg){
+doc.addImage(qrCodeImg,'PNG',510,y+10,45,45);
+doc.setFontSize(7);
+doc.text('Verifique em',532,y+64,{align:'center'});
+doc.text('jeremoabo.ba.gov.br',532,y+74,{align:'center'});
+}
+const totalPages=doc.internal.getNumberOfPages();
+for(let i=1;i<=totalPages;i++){
+doc.setPage(i);
+doc.setDrawColor(15,76,92);
+doc.setLineWidth(.5);
+doc.line(40,800,555,800);
+doc.setFontSize(7);
+doc.setTextColor(95,107,122);
+doc.text('Portal da Transparência de Jeremoabo · CNPJ: 13.809.041/0001-75',40,814);
+doc.text(`Página ${i} de ${totalPages}`,555,814,{align:'right'});
+}
+return doc;
+}
+function nomeArquivo(){
+const escola=$('#escola').value.trim()||'Escola';
+const safe=escola.replace(/[^a-zA-Z0-9À-ÿ ]/g,'').trim()||'Escola';
+return `${safe} - Lista de Hortifruti.pdf`;
+}
+$('#pdfBtn').addEventListener('click',()=>{
+if(!validateBeforeAction())return;
+$('#overlay').classList.add('active');
+setTimeout(()=>{
+try{buildPDF().save(nomeArquivo());showToast('PDF gerado com sucesso.');}
+catch(e){console.error(e);showToast('Erro ao gerar PDF.','error');}
+finally{$('#overlay').classList.remove('active');}
+},250);
+});
+
+/* ============================================================
+   WHATSAPP
+   ============================================================ */
+$('#whatsappBtn').addEventListener('click',()=>{
+if(!validateBeforeAction())return;
+const items=validItems();
+const escola=$('#escola').value.trim();
+const diretor=$('#diretor').value.trim();
+const semana=$('#semana').value;
+let msg=`*MERENDA ESCOLAR · JEREMOABO/BA*\n`;
+msg+=`*LISTA DE HORTIFRUTI · ${semana}*\n\n`;
+msg+=`🏫 Escola: ${escola}\n`;
+msg+=`👔 Diretor(a): ${diretor}\n\n`;
+msg+=`*ITENS:*\n`;
+items.forEach((it,i)=>{msg+=`${i+1}. ${it.nome} — ${fmtQtd(it.qtd)} ${it.un}\n`;});
+msg+=`\n📊 Itens: ${items.length} · Total: ${fmtQtd(items.reduce((a,i)=>a+i.qtd,0))}\n`;
+msg+=`\n📎 PDF gerado no aparelho.`;
+window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+showToast('Mensagem pronta.');
+});
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+(function init(){
+const hoje=new Date();
+$('#dataPedido').value=hoje.toISOString().split('T')[0];
+const mesSel=$('#mes');
+MESES_LONGO.forEach((m,i)=>{
+const op=document.createElement('option');
+op.value=m.charAt(0).toUpperCase()+m.slice(1);
+op.textContent=op.value;
+if(i===hoje.getMonth())op.selected=true;
+mesSel.appendChild(op);
+});
+const dias=hoje.getDate();
+let semanaAtual='1ª Semana';
+if(dias>=8&&dias<=14)semanaAtual='2ª Semana';
+else if(dias>=15&&dias<=21)semanaAtual='3ª Semana';
+else if(dias>=22&&dias<=28)semanaAtual='4ª Semana';
+else if(dias>=29)semanaAtual='5ª Semana';
+$('#semana').value=semanaAtual;
+
+setupNameAutocomplete('diretor','sugDiretor',DIRETORES_DB,'fa-user-tie');
+setupNameAutocomplete('escola','sugEscola',ESCOLAS_DB,'fa-school');
+
+renderProducts();
+})();
+</script>
+</body>
+</html>
